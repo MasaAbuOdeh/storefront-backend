@@ -1,14 +1,29 @@
-version: '3.9'
-
+version: "3.9"
 services:
-  postgres:
-    image: postgres
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: store_db
     ports:
-      - '5432:5432'
-    env_file:
-      - .env
+      - "5432:5432"
     volumes:
-      - 'postgres:/var/lib/postgresql/data'
+      - postgres_data:/var/lib/postgresql/data
+  
+  test_db:
+    image: postgres:15
+    container_name: store_test_db
+    environment:
+      POSTGRES_DB: store_test_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - store_test_db_data:/var/lib/postgresql/data
 
 volumes:
-  postgres:
+  postgres_data:

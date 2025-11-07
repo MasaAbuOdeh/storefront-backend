@@ -13,6 +13,8 @@
         "displayStacktrace": "all"
       }
     }
+  ],"requires": [
+    "ts-node/register"
   ],
   "stopSpecOnExpectationFailure": false,
   "random": true

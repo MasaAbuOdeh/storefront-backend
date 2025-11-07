@@ -1,0 +1,10 @@
+{
+  "dev": {
+    "driver": "pg",
+    "host": "localhost",
+    "database": "store_db",
+    "user": "postgres",
+    "password": "postgres_password",
+    "port": 5432
+  }
+}
